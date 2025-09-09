@@ -1,0 +1,87 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# ==========================================================
+# APLICACIÓN GUI BÁSICA
+# Autor: James Chimbo
+# Curso: [Programación orientada a objetos C]
+# Descripción:Desarrollar una aplicación de interfaz gráfica de usuario (GUI)
+# Aplicación desarrollada con Tkinter que permite al usuario
+# ingresar datos en un campo de texto, agregarlos a una lista
+# y limpiarlos de manera individual o total.
+# ==========================================================
+
+class AplicacionGUI:
+    def __init__(self, root):
+        # Configuración de la ventana principal
+        self.root = root
+        self.root.title("Aplicación GUI Básica - Gestor de Datos")
+        self.root.geometry("450x400")  # tamaño de la ventana
+        self.root.resizable(False, False)  # evita redimensionar
+
+        # ---------------- TÍTULO ----------------
+        self.titulo = tk.Label(
+            root,
+            text="Gestor de Información",
+            font=("Arial", 16, "bold"),
+            fg="#222"
+        )
+        self.titulo.pack(pady=10)
+
+        # ---------------- CAMPO DE TEXTO ----------------
+        self.label_dato = tk.Label(root, text="Ingrese un dato:", font=("Arial", 12))
+        self.label_dato.pack(pady=5)
+
+        self.entry_dato = tk.Entry(root, width=35, font=("Arial", 11))
+        self.entry_dato.pack(pady=5)
+
+        # ---------------- BOTONES ----------------
+        frame_botones = tk.Frame(root)
+        frame_botones.pack(pady=10)
+
+        self.btn_agregar = tk.Button(
+            frame_botones,
+            text="Agregar",
+            width=12,
+            bg="#4CAF50",
+            fg="white",
+            command=self.agregar_dato
+        )
+        self.btn_agregar.grid(row=0, column=0, padx=5)
+
+        self.btn_limpiar = tk.Button(
+            frame_botones,
+            text="Limpiar",
+            width=12,
+            bg="#f44336",
+            fg="white",
+            command=self.limpiar_dato
+        )
+        self.btn_limpiar.grid(row=0, column=1, padx=5)
+
+        # ---------------- LISTA DE DATOS ----------------
+        self.label_lista = tk.Label(root, text="Datos ingresados:", font=("Arial", 12))
+        self.label_lista.pack(pady=5)
+
+        self.lista_datos = tk.Listbox(root, width=50, height=10, font=("Arial", 11))
+        self.lista_datos.pack(pady=5)
+
+    # ---------------- FUNCIONES ----------------
+    def agregar_dato(self):
+        """Agrega el contenido del campo de texto a la lista"""
+        dato = self.entry_dato.get().strip()
+        if dato:
+            self.lista_datos.insert(tk.END, dato)
+            self.entry_dato.delete(0, tk.END)  # limpiar campo
+        else:
+            messagebox.showwarning("Advertencia", "Debe ingresar un dato antes de agregar.")
+
+    def limpiar_dato(self):
+        """Elimina el dato seleccionado o limpia todo si no hay selección"""
+        seleccionado = self.lista_datos.curselection()
+        if seleccionado:
+            self.lista_datos.delete(seleccionado)
+        else:
+            if messagebox.askyesno("Confirmar", "¿Desea limpiar todos los datos?"):
+                self.lista_datos.delete(0, tk.END)
+                self.entry_dato.delete(0, tk.END)
